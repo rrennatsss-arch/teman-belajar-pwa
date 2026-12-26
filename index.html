@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Teman Belajar — Manajemen Les Privat</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+ 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+ 
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+    }
+ 
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: #fff;
+      padding: 16px 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 12px rgba(37, 99, 235, 0.25);
+    }
+    .topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .brand p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+ 
+    /* Container & Pages */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .page {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .page.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+ 
+    /* Stats / POS Summary */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .stat-val {
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .stat-val.green { color: var(--accent); }
+    .stat-val.blue { color: var(--primary); }
+    .stat-val.amber { color: var(--warning); }
+ 
+    /* POS Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .menu-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .menu-tile:active {
+      transform: scale(0.96);
+      border-color: var(--primary);
+    }
+    .menu-icon {
+      font-size: 26px;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .menu-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+ 
+    /* Forms */
+    .form-group {
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+ 
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.15s ease;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--accent); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      width: auto;
+      border-radius: 8px;
+    }
+ 
+    /* Lists */
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .item-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-hadir { background: #dcfce7; color: #166534; }
+    .badge-izin { background: #fef3c7; color: #92400e; }
+    .badge-alpha { background: #fee2e2; color: #991b1b; }
+    .badge-lunas { background: #dcfce7; color: #166534; }
+    .badge-belum { background: #fee2e2; color: #991b1b; }
+    .badge-hari { background: #dbeafe; color: #1e40af; }
+ 
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+ 
+    /* Day pills */
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .day-pill {
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .day-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+ 
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 30;
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn span { font-size: 19px; }
+ 
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      display: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb" />
+</head>
+<body>
+ 
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-logo">📚</div>
+        <div>
+          <h1>Teman Belajar</h1>
+          <p id="header-date">Aplikasi Manajemen Les Privat</p>
+        </div>
+      </div>
+      <button type="button" class="btn-ghost" onclick="openPage('pengaturan')">⚙️ Harga</button>
+    </div>
+  </header>
+ 
+  <main class="container">
+ 
+    <!-- PAGE: BERANDA / MENU KASIR -->
+    <section id="page-home" class="page active">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">Total Siswa</div>
+          <div class="stat-val blue" id="stat-siswa">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Jadwal Hari Ini</div>
+          <div class="stat-val" id="stat-jadwal">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Tagihan Belum Lunas</div>
+          <div class="stat-val amber" id="stat-belum">Rp0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Sudah Diterima</div>
+          <div class="stat-val green" id="stat-lunas">Rp0</div>
+        </div>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">🧾 Menu Cepat (Mode Kasir)</div>
+        <div class="menu-grid">
+          <div class="menu-tile" onclick="openPage('jadwal')">
+            <span class="menu-icon">📅</span>
+            <span class="menu-label">Jadwal Seminggu</span>
+          </div>
+          <div class="menu-tile" onclick="openPage('absensi')">
+            <span class="menu-icon">✅</span>
+            <span class="menu-label">Kehadiran</span>
+          </div>
+          <div class="menu-tile" onclick="openPage('materi')">
+            <span class="menu-icon">📝</span>
+            <span class="menu-label">Materi Hari Ini</span>
+          </div>
+          <div class="menu-tile" onclick="openPage('tagihan')">
+            <span class="menu-icon">💬</span>
+            <span class="menu-label">Tagih WA Ortu</span>
+          </div>
+          <div class="menu-tile" onclick="openPage('siswa')">
+            <span class="menu-icon">👨‍🎓</span>
+            <span class="menu-label">Data Siswa</span>
+          </div>
+          <div class="menu-tile" onclick="openPage('pengaturan')">
+            <span class="menu-icon">💰</span>
+            <span class="menu-label">Atur Harga</span>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">
+          <span>📌 Jadwal Hari Ini</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openPage('jadwal')">Lihat Semua</button>
+        </div>
+        <div id="home-today-list"></div>
+      </div>
+    </section>
+ 
+    <!-- PAGE: JADWAL SEMINGGU -->
+    <section id="page-jadwal" class="page">
+      <div class="card">
+        <div class="card-title">➕ Tambah Jadwal Les</div>
+        <form id="form-jadwal">
+          <div class="form-group">
+            <label for="jadwal-siswa">Pilih Siswa</label>
+            <select id="jadwal-siswa" required></select>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="jadwal-hari">Hari</label>
+              <select id="jadwal-hari" required>
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+                <option value="Sabtu">Sabtu</option>
+                <option value="Minggu">Minggu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="jadwal-jam">Jam (WIB)</label>
+              <input type="time" id="jadwal-jam" value="15:30" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="jadwal-mapel">Mata Pelajaran</label>
+            <input type="text" id="jadwal-mapel" placeholder="Contoh: Matematika / Bahasa Inggris" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Jadwal</button>
+        </form>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">📅 Jadwal Les Seminggu</div>
+        <div class="day-pills" id="day-filter-pills"></div>
+        <div id="jadwal-list"></div>
+      </div>
+    </section>
+ 
+    <!-- PAGE: KEHADIRAN -->
+    <section id="page-absensi" class="page">
+      <div class="card">
+        <div class="card-title">✅ Catat Kehadiran</div>
+        <form id="form-absensi">
+          <div class="form-group">
+            <label for="absen-siswa">Siswa</label>
+            <select id="absen-siswa" required></select>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="absen-tgl">Tanggal</label>
+              <input type="date" id="absen-tgl" required />
+            </div>
+            <div class="form-group">
+              <label for="absen-status">Status</label>
+              <select id="absen-status" required>
+                <option value="Hadir">Hadir</option>
+                <option value="Izin">Izin</option>
+                <option value="Alpha">Alpha / Tidak Hadir</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="absen-catatan">Catatan (Opsional)</label>
+            <input type="text" id="absen-catatan" placeholder="Misal: Tepat waktu, fokus baik" />
+          </div>
+          <button type="submit" class="btn btn-success">Simpan Kehadiran</button>
+        </form>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">📋 Riwayat Kehadiran</div>
+        <div id="absen-list"></div>
+      </div>
+    </section>
+ 
+    <!-- PAGE: RINGKASAN MATERI HARI INI -->
+    <section id="page-materi" class="page">
+      <div class="card">
+        <div class="card-title">📝 Tulis Ringkasan Materi Hari Ini</div>
+        <form id="form-materi">
+          <div class="form-group">
+            <label for="materi-siswa">Siswa</label>
+            <select id="materi-siswa" required></select>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="materi-tgl">Tanggal</label>
+              <input type="date" id="materi-tgl" required />
+            </div>
+            <div class="form-group">
+              <label for="materi-mapel">Mata Pelajaran</label>
+              <input type="text" id="materi-mapel" placeholder="Matematika" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="materi-isi">Ringkasan Materi &amp; Perkembangan</label>
+            <textarea id="materi-isi" placeholder="Contoh: Hari ini membahas pecahan dan soal cerita. Siswa sudah paham konsep dasar, perlu latihan pengurangan pecahan." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="materi-pr">PR / Latihan Berikutnya (Opsional)</label>
+            <input type="text" id="materi-pr" placeholder="Contoh: Kerjakan hal. 12 no 1-5" />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Ringkasan</button>
+        </form>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">📖 Arsip Ringkasan Materi</div>
+        <div id="materi-list"></div>
+      </div>
+    </section>
+ 
+    <!-- PAGE: TAGIHAN & WA ORANG TUA -->
+    <section id="page-tagihan" class="page">
+      <div class="card">
+        <div class="card-title">🧾 Buat Tagihan Les</div>
+        <form id="form-tagihan">
+          <div class="form-group">
+            <label for="tagihan-siswa">Siswa</label>
+            <select id="tagihan-siswa" required></select>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="tagihan-sesi">Jumlah Sesi Hadir</label>
+              <input type="number" id="tagihan-sesi" min="1" value="4" required />
+            </div>
+            <div class="form-group">
+              <label for="tagihan-harga">Harga per Sesi (Rp)</label>
+              <input type="number" id="tagihan-harga" min="0" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="tagihan-ket">Keterangan / Periode</label>
+            <input type="text" id="tagihan-ket" placeholder="Contoh: Les Minggu ke-1 s/d ke-4 Desember" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Buat Tagihan</button>
+        </form>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">💬 Daftar Tagihan (Direct WhatsApp)</div>
+        <div id="tagihan-list"></div>
+      </div>
+    </section>
+ 
+    <!-- PAGE: DATA SISWA -->
+    <section id="page-siswa" class="page">
+      <div class="card">
+        <div class="card-title">👨‍🎓 Tambah Data Siswa &amp; No WA Ortu</div>
+        <form id="form-siswa">
+          <div class="form-group">
+            <label for="siswa-nama">Nama Siswa</label>
+            <input type="text" id="siswa-nama" placeholder="Contoh: Aisyah Putri" required />
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="siswa-kelas">Kelas / Jenjang</label>
+              <input type="text" id="siswa-kelas" placeholder="Contoh: 5 SD / 8 SMP" required />
+            </div>
+            <div class="form-group">
+              <label for="siswa-harga">Harga Khusus / Sesi (Rp)</label>
+              <input type="number" id="siswa-harga" placeholder="Kosong = default" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="siswa-ortu">Nama Orang Tua</label>
+            <input type="text" id="siswa-ortu" placeholder="Contoh: Ibu Rina" required />
+          </div>
+          <div class="form-group">
+            <label for="siswa-wa">Nomor WhatsApp Orang Tua</label>
+            <input type="tel" id="siswa-wa" placeholder="Contoh: 081234567890" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Siswa</button>
+        </form>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">📇 Daftar Siswa</div>
+        <div id="siswa-list"></div>
+      </div>
+    </section>
+ 
+    <!-- PAGE: PENGATURAN HARGA & REKENING -->
+    <section id="page-pengaturan" class="page">
+      <div class="card">
+        <div class="card-title">💰 Pengaturan Harga &amp; Pembayaran</div>
+        <form id="form-settings">
+          <div class="form-group">
+            <label for="set-tutor">Nama Tutor / Usaha</label>
+            <input type="text" id="set-tutor" placeholder="Teman Belajar" required />
+          </div>
+          <div class="form-group">
+            <label for="set-harga">Harga Default per Sesi (Rp)</label>
+            <input type="number" id="set-harga" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="set-rekening">Info Rekening / E-Wallet (Ditampilkan di WA)</label>
+            <textarea id="set-rekening" placeholder="Contoh: BRI 1234-5678-9012 a.n. Budi / DANA 0812xxxx"></textarea>
+          </div>
+          <button type="submit" class="btn btn-success">Simpan Pengaturan</button>
+        </form>
+      </div>
+ 
+      <div class="card">
+        <div class="card-title">🛠️ Data Aplikasi</div>
+        <button type="button" class="btn btn-danger" onclick="resetDemoData()">Reset Semua Data ke Awal</button>
+      </div>
+    </section>
+ 
+  </main>
+ 
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-page="home" onclick="openPage('home')">
+      <span>🏠</span>Beranda
+    </button>
+    <button type="button" class="nav-btn" data-page="jadwal" onclick="openPage('jadwal')">
+      <span>📅</span>Jadwal
+    </button>
+    <button type="button" class="nav-btn" data-page="absensi" onclick="openPage('absensi')">
+      <span>✅</span>Absensi
+    </button>
+    <button type="button" class="nav-btn" data-page="materi" onclick="openPage('materi')">
+      <span>📝</span>Materi
+    </button>
+    <button type="button" class="nav-btn" data-page="tagihan" onclick="openPage('tagihan')">
+      <span>💬</span>Tagihan
+    </button>
+  </nav>
+ 
+  <div class="toast" id="toast"></div>
+ 
+  <script>
+    const STORAGE_KEY = "teman_belajar_db_v1";
+    const DAYS = ["Semua", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+    const DAY_NAMES_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+ 
+    function getTodayStr() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+ 
+    function getTodayDayName() {
+      return DAY_NAMES_ID[new Date().getDay()];
+    }
+ 
+    function formatRupiah(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+ 
+    function normalizeWA(phone) {
+      let clean = String(phone || "").replace(/\D/g, "");
+      if (clean.startsWith("0")) clean = "62" + clean.slice(1);
+      else if (clean.startsWith("8")) clean = "62" + clean;
+      return clean;
+    }
+ 
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+ 
+    const defaultData = {
+      settings: {
+        tutor: "Teman Belajar",
+        hargaDefault: 50000,
+        rekening: "DANA / BCA: 081234567890 a.n. Kak Tutor"
+      },
+      siswa: [
+        { id: "s1", nama: "Aisyah Putri", kelas: "5 SD", ortu: "Ibu Rina", wa: "081234567890", harga: 50000 },
+        { id: "s2", nama: "Bima Pratama", kelas: "8 SMP", ortu: "Bapak Andi", wa: "085612345678", harga: 65000 }
+      ],
+      jadwal: [
+        { id: "j1", siswaId: "s1", hari: "Senin", jam: "15:30", mapel: "Matematika" },
+        { id: "j2", siswaId: "s1", hari: "Rabu", jam: "15:30", mapel: "IPA" },
+        { id: "j3", siswaId: "s2", hari: "Sabtu", jam: "10:00", mapel: "Bahasa Inggris" }
+      ],
+      absensi: [
+        { id: "a1", siswaId: "s1", tgl: getTodayStr(), status: "Hadir", catatan: "Aktif dan cepat paham" }
+      ],
+      materi: [
+        { id: "m1", siswaId: "s1", tgl: getTodayStr(), mapel: "Matematika", isi: "Membahas penjumlahan pecahan berpenyebut beda.", pr: "Hal. 14 nomor 1-3" }
+      ],
+      tagihan: [
+        { id: "t1", siswaId: "s1", sesi: 4, harga: 50000, total: 200000, ket: "Les Privat 4 Sesi", status: "Belum Lunas" }
+      ]
+    };
+ 
+    let db = loadDB();
+    let selectedDayFilter = "Semua";
+ 
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => {
+        el.style.display = "none";
+      }, 2200);
+    }
+ 
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultData));
+    }
+ 
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      renderAll();
+    }
+ 
+    function getSiswaById(id) {
+      return db.siswa.find(s => s.id === id) || {
+        nama: "Siswa Dihapus",
+        kelas: "-",
+        ortu: "-",
+        wa: "",
+        harga: db.settings.hargaDefault
+      };
+    }
+ 
+    function openPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + pageId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+ 
+    function renderSelectSiswa() {
+      const ids = ["jadwal-siswa", "absen-siswa", "materi-siswa", "tagihan-siswa"];
+      const opts = db.siswa
+        .map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.nama)} (${escapeHtml(s.kelas)})</option>`)
+        .join("");
+ 
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        const old = el.value;
+        el.innerHTML = opts || `<option value="">-- Tambah siswa dulu --</option>`;
+        if (old && db.siswa.some(s => s.id === old)) el.value = old;
+      });
+      updateTagihanHargaDefault();
+    }
+ 
+    function updateTagihanHargaDefault() {
+      const sId = document.getElementById("tagihan-siswa").value;
+      const siswa = db.siswa.find(s => s.id === sId);
+      document.getElementById("tagihan-harga").value =
+        siswa && siswa.harga ? siswa.harga : db.settings.hargaDefault;
+    }
+ 
+    document.getElementById("tagihan-siswa").addEventListener("change", updateTagihanHargaDefault);
+ 
+    function renderHome() {
+      const todayDay = getTodayDayName();
+      document.getElementById("header-date").textContent =
+        `${todayDay}, ${new Date().toLocaleDateString("id-ID")}`;
+ 
+      const todayJadwal = db.jadwal.filter(j => j.hari === todayDay);
+      const totalBelum = db.tagihan
+        .filter(t => t.status !== "Lunas")
+        .reduce((a, b) => a + b.total, 0);
+      const totalLunas = db.tagihan
+        .filter(t => t.status === "Lunas")
+        .reduce((a, b) => a + b.total, 0);
+ 
+      document.getElementById("stat-siswa").textContent = db.siswa.length;
+      document.getElementById("stat-jadwal").textContent = todayJadwal.length;
+      document.getElementById("stat-belum").textContent = formatRupiah(totalBelum);
+      document.getElementById("stat-lunas").textContent = formatRupiah(totalLunas);
+ 
+      const listEl = document.getElementById("home-today-list");
+      if (todayJadwal.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Tidak ada jadwal les hari ${escapeHtml(todayDay)}.</div>`;
+        return;
+      }
+      listEl.innerHTML = todayJadwal.map(j => {
+        const s = getSiswaById(j.siswaId);
+        return `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <div class="item-title">${escapeHtml(s.nama)} — ${escapeHtml(j.mapel)}</div>
+                <div class="item-sub">Kelas ${escapeHtml(s.kelas)} • Ortu: ${escapeHtml(s.ortu)}</div>
+              </div>
+              <span class="badge badge-hari">⏰ ${escapeHtml(j.jam)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+ 
+    function renderDayPills() {
+      const container = document.getElementById("day-filter-pills");
+      container.innerHTML = DAYS.map(d =>
+        `<button type="button" class="day-pill ${selectedDayFilter === d ? "active" : ""}" onclick="setDayFilter('${d}')">${d}</button>`
+      ).join("");
+    }
+ 
+    function setDayFilter(day) {
+      selectedDayFilter = day;
+      renderDayPills();
+      renderJadwal();
+    }
+ 
+    function renderJadwal() {
+      const listEl = document.getElementById("jadwal-list");
+      let items = db.jadwal;
+      if (selectedDayFilter !== "Semua") {
+        items = items.filter(j => j.hari === selectedDayFilter);
+      }
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Belum ada jadwal untuk pilihan ini.</div>`;
+        return;
+      }
+      listEl.innerHTML = items.map(j => {
+        const s = getSiswaById(j.siswaId);
+        return `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <div class="item-title">${escapeHtml(s.nama)} (${escapeHtml(s.kelas)})</div>
+                <div class="item-sub">Mapel: <b>${escapeHtml(j.mapel)}</b> • Jam ${escapeHtml(j.jam)} WIB</div>
+              </div>
+              <span class="badge badge-hari">${escapeHtml(j.hari)}</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="hapusItem('jadwal', '${escapeHtml(j.id)}')">🗑️ Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+ 
+    function renderAbsensi() {
+      const listEl = document.getElementById("absen-list");
+      if (db.absensi.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Belum ada catatan kehadiran.</div>`;
+        return;
+      }
+      listEl.innerHTML = [...db.absensi].reverse().map(a => {
+        const s = getSiswaById(a.siswaId);
+        const cls = a.status === "Hadir"
+          ? "badge-hadir"
+          : a.status === "Izin"
+            ? "badge-izin"
+            : "badge-alpha";
+        return `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <div class="item-title">${escapeHtml(s.nama)}</div>
+                <div class="item-sub">Tanggal: ${escapeHtml(a.tgl)}${a.catatan ? " • " + escapeHtml(a.catatan) : ""}</div>
+              </div>
+              <span class="badge ${cls}">${escapeHtml(a.status)}</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-outline btn-sm" onclick="hapusItem('absensi', '${escapeHtml(a.id)}')">🗑️ Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+ 
+    function renderMateri() {
+      const listEl = document.getElementById("materi-list");
+      if (db.materi.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Belum ada ringkasan materi.</div>`;
+        return;
+      }
+      listEl.innerHTML = [...db.materi].reverse().map(m => {
+        const s = getSiswaById(m.siswaId);
+        return `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <div class="item-title">${escapeHtml(s.nama)} — ${escapeHtml(m.mapel)}</div>
+                <div class="item-sub">📅 ${escapeHtml(m.tgl)}</div>
+              </div>
+            </div>
+            <p class="item-sub" style="margin-top:6px;color:#0f172a;">${escapeHtml(m.isi)}</p>
+            ${m.pr ? `<p class="item-sub"><b>PR:</b> ${escapeHtml(m.pr)}</p>` : ""}
+            <div class="actions">
+              <button type="button" class="btn btn-wa btn-sm" onclick="kirimWAMateri('${escapeHtml(m.id)}')">💬 Kirim ke WA Ortu</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="hapusItem('materi', '${escapeHtml(m.id)}')">🗑️ Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+ 
+    function renderTagihan() {
+      const listEl = document.getElementById("tagihan-list");
+      if (db.tagihan.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Belum ada tagihan.</div>`;
+        return;
+      }
+      listEl.innerHTML = [...db.tagihan].reverse().map(t => {
+        const s = getSiswaById(t.siswaId);
+        const lunas = t.status === "Lunas";
+        return `
+          <div class="list-item">
+            <div class="list-top">
+              <div>
+                <div class="item-title">${escapeHtml(s.nama)} — ${formatRupiah(t.total)}</div>
+                <div class="item-sub">${t.sesi} sesi × ${formatRupiah(t.harga)} • ${escapeHtml(t.ket)}</div>
+                <div class="item-sub">Ortu: ${escapeHtml(s.ortu)} (${escapeHtml(s.wa || "No WA kosong")})</div>
+              </div>
+              <span class="badge ${lunas ? "badge-lunas" : "badge-belum"}">${escapeHtml(t.status)}</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn-wa btn-sm" onclick="kirimWATagihan('${escapeHtml(t.id)}')">💬 Tagih via WA</button>
+              <button type="button" class="btn btn-success btn-sm" onclick="toggleLunas('${escapeHtml(t.id)}')">${lunas ? "↩️ Batal Lunas" : "✅ Tandai Lunas"}</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="hapusItem('tagihan', '${escapeHtml(t.id)}')">🗑️ Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+ 
+    function renderSiswa() {
+      const listEl = document.getElementById("siswa-list");
+      if (db.siswa.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Belum ada data siswa.</div>`;
+        return;
+      }
+      listEl.innerHTML = db.siswa.map(s => `
+        <div class="list-item">
+          <div class="list-top">
+            <div>
+              <div class="item-title">${escapeHtml(s.nama)} (${escapeHtml(s.kelas)})</div>
+              <div class="item-sub">Ortu: ${escapeHtml(s.ortu)} • WA: ${escapeHtml(s.wa)}</div>
+              <div class="item-sub">Tarif: <b>${formatRupiah(s.harga || db.settings.hargaDefault)}</b> / sesi</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="hapusItem('siswa', '${escapeHtml(s.id)}')">🗑️ Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+ 
+    function renderSettings() {
+      document.getElementById("set-tutor").value = db.settings.tutor;
+      document.getElementById("set-harga").value = db.settings.hargaDefault;
+      document.getElementById("set-rekening").value = db.settings.rekening;
+    }
+ 
+    function renderAll() {
+      renderSelectSiswa();
+      renderHome();
+      renderDayPills();
+      renderJadwal();
+      renderAbsensi();
+      renderMateri();
+      renderTagihan();
+      renderSiswa();
+      renderSettings();
+    }
+ 
+    // Form Handlers
+    document.getElementById("form-siswa").addEventListener("submit", e => {
+      e.preventDefault();
+      const hargaInput = Number(document.getElementById("siswa-harga").value);
+      db.siswa.push({
+        id: "s" + Date.now(),
+        nama: document.getElementById("siswa-nama").value.trim(),
+        kelas: document.getElementById("siswa-kelas").value.trim(),
+        ortu: document.getElementById("siswa-ortu").value.trim(),
+        wa: document.getElementById("siswa-wa").value.trim(),
+        harga: hargaInput > 0 ? hargaInput : db.settings.hargaDefault
+      });
+      e.target.reset();
+      saveDB();
+      showToast("Siswa berhasil ditambahkan");
+    });
+ 
+    document.getElementById("form-jadwal").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!document.getElementById("jadwal-siswa").value) return showToast("Tambah siswa dulu ya!");
+      db.jadwal.push({
+        id: "j" + Date.now(),
+        siswaId: document.getElementById("jadwal-siswa").value,
+        hari: document.getElementById("jadwal-hari").value,
+        jam: document.getElementById("jadwal-jam").value,
+        mapel: document.getElementById("jadwal-mapel").value.trim()
+      });
+      e.target.reset();
+      document.getElementById("jadwal-jam").value = "15:30";
+      saveDB();
+      showToast("Jadwal berhasil disimpan");
+    });
+ 
+    document.getElementById("form-absensi").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!document.getElementById("absen-siswa").value) return showToast("Tambah siswa dulu ya!");
+      db.absensi.push({
+        id: "a" + Date.now(),
+        siswaId: document.getElementById("absen-siswa").value,
+        tgl: document.getElementById("absen-tgl").value,
+        status: document.getElementById("absen-status").value,
+        catatan: document.getElementById("absen-catatan").value.trim()
+      });
+      document.getElementById("absen-catatan").value = "";
+      saveDB();
+      showToast("Kehadiran tersimpan");
+    });
+ 
+    document.getElementById("form-materi").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!document.getElementById("materi-siswa").value) return showToast("Tambah siswa dulu ya!");
+      db.materi.push({
+        id: "m" + Date.now(),
+        siswaId: document.getElementById("materi-siswa").value,
+        tgl: document.getElementById("materi-tgl").value,
+        mapel: document.getElementById("materi-mapel").value.trim(),
+        isi: document.getElementById("materi-isi").value.trim(),
+        pr: document.getElementById("materi-pr").value.trim()
+      });
+      document.getElementById("materi-isi").value = "";
+      document.getElementById("materi-pr").value = "";
+      saveDB();
+      showToast("Ringkasan materi tersimpan");
+    });
+ 
+    document.getElementById("form-tagihan").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!document.getElementById("tagihan-siswa").value) return showToast("Tambah siswa dulu ya!");
+      const sesi = Number(document.getElementById("tagihan-sesi").value);
+      const harga = Number(document.getElementById("tagihan-harga").value);
+      db.tagihan.push({
+        id: "t" + Date.now(),
+        siswaId: document.getElementById("tagihan-siswa").value,
+        sesi,
+        harga,
+        total: sesi * harga,
+        ket: document.getElementById("tagihan-ket").value.trim(),
+        status: "Belum Lunas"
+      });
+      document.getElementById("tagihan-ket").value = "";
+      saveDB();
+      showToast("Tagihan berhasil dibuat");
+    });
+ 
+    document.getElementById("form-settings").addEventListener("submit", e => {
+      e.preventDefault();
+      db.settings.tutor = document.getElementById("set-tutor").value.trim();
+      db.settings.hargaDefault = Number(document.getElementById("set-harga").value) || 0;
+      db.settings.rekening = document.getElementById("set-rekening").value.trim();
+      saveDB();
+      showToast("Pengaturan harga disimpan");
+    });
+ 
+    // Actions
+    function hapusItem(key, id) {
+      if (!confirm("Yakin hapus data ini?")) return;
+      db[key] = db[key].filter(item => item.id !== id);
+      saveDB();
+      showToast("Data dihapus");
+    }
+ 
+    function toggleLunas(id) {
+      const item = db.tagihan.find(t => t.id === id);
+      if (!item) return;
+      item.status = item.status === "Lunas" ? "Belum Lunas" : "Lunas";
+      saveDB();
+      showToast("Status tagihan diperbarui");
+    }
+ 
+    function kirimWATagihan(id) {
+      const t = db.tagihan.find(x => x.id === id);
+      if (!t) return;
+      const s = getSiswaById(t.siswaId);
+      const wa = normalizeWA(s.wa);
+      if (!wa) return showToast("Nomor WA orang tua belum diisi!");
+ 
+      const pesan = [
+        `Halo ${s.ortu}, selamat siang/sore 🙏`,
+        ``,
+        `Berikut rincian biaya les privat *${db.settings.tutor}* untuk *${s.nama}* (${s.kelas}):`,
+        `• Keterangan: ${t.ket}`,
+        `• Jumlah Sesi: ${t.sesi} sesi × ${formatRupiah(t.harga)}`,
+        `• *Total Tagihan: ${formatRupiah(t.total)}*`,
+        `• Status: ${t.status}`,
+        ``,
+        `Pembayaran dapat melalui:`,
+        `${db.settings.rekening}`,
+        ``,
+        `Terima kasih atas kepercayaannya 😊`
+      ].join("\n");
+ 
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(pesan)}`, "_blank");
+    }
+ 
+    function kirimWAMateri(id) {
+      const m = db.materi.find(x => x.id === id);
+      if (!m) return;
+      const s = getSiswaById(m.siswaId);
+      const wa = normalizeWA(s.wa);
+      if (!wa) return showToast("Nomor WA orang tua belum diisi!");
+ 
+      const lines = [
+        `Halo ${s.ortu}, berikut ringkasan les privat *${db.settings.tutor}* hari ini:`,
+        ``,
+        `• Nama: *${s.nama}*`,
+        `• Tanggal: ${m.tgl}`,
+        `• Mapel: ${m.mapel}`,
+        `• Materi: ${m.isi}`
+      ];
+      if (m.pr) lines.push(`• PR / Latihan: ${m.pr}`);
+      lines.push(``, `Terima kasih 🙏`);
+ 
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    }
+ 
+    function resetDemoData() {
+      if (!confirm("Reset semua data ke contoh awal?")) return;
+      db = JSON.parse(JSON.stringify(defaultData));
+      saveDB();
+      showToast("Data berhasil direset");
+    }
+ 
+    // Init default dates & first render
+    document.getElementById("absen-tgl").value = getTodayStr();
+    document.getElementById("materi-tgl").value = getTodayStr();
+    renderAll();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
